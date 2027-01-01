@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https://photos.example">
+<title>Tonys Image Downloader</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<aside id="side">
+  <header>
+    <h1>Tonys Image Downloader <span id="version"></span></h1>
+    <p class="dim">Redfin &amp; Zillow <button class="link" id="github">View on GitHub</button></p>
+  </header>
+
+  <form id="download-form">
+    <label for="url" class="dim">Listing link</label>
+    <input id="url" type="text" placeholder="Paste a Redfin or Zillow link" spellcheck="false" autocomplete="off">
+    <div class="row">
+      <button class="primary" id="start">Download photos</button>
+      <button type="button" id="stop" disabled>Stop</button>
+    </div>
+    <p id="status" role="status">Ready</p>
+    <progress id="progress" value="0" max="1"></progress>
+  </form>
+
+  <section id="filters">
+    <div class="row">
+      <input id="search" type="search" placeholder="Search addresses" aria-label="Search addresses">
+      <button type="button" id="clear">Clear</button>
+    </div>
+    <div class="selects">
+      <label>Min $<select id="f-min"></select></label>
+      <label>Max $<select id="f-max"></select></label>
+      <label>Sq ft<select id="f-sqft"></select></label>
+      <label>Beds<select id="f-beds"></select></label>
+      <label>Baths<select id="f-baths"></select></label>
+    </div>
+  </section>
+
+  <div id="list">
+    <table>
+      <thead><tr>
+        <th data-sort="name" class="wide"><button>Address</button></th>
+        <th data-sort="price"><button>Price</button></th>
+        <th data-sort="sqft"><button>Sq ft</button></th>
+        <th data-sort="beds"><button>Bed</button></th>
+        <th data-sort="baths"><button>Bath</button></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="list-empty" class="dim" hidden></p>
+  </div>
+
+  <p id="count" class="dim"></p>
+  <div class="tools">
+    <button id="refresh">Refresh</button>
+    <button id="export">Export to Excel</button>
+    <button id="open-converter">Convert photos</button>
+    <button id="updates">Check for updates</button>
+  </div>
+</aside>
+<div id="splitter"></div>
+
+<main>
+  <nav role="tablist">
+    <button role="tab" id="tab-library" aria-selected="true">Library</button>
+    <button role="tab" id="tab-browse" aria-selected="false">Browse listings</button>
+  </nav>
+
+  <section id="library-view">
+    <div id="no-property" class="empty">
+      <h2>Pick a property to see its photos</h2>
+      <p class="dim">Choose one on the left, or browse Redfin and Zillow to add a new one.</p>
+      <button class="primary" id="go-browse">Browse listings</button>
+    </div>
+    <div id="property" hidden>
+      <div class="title-row">
+        <h2 id="p-name"></h2>
+        <button id="open-listing">Open listing</button>
+        <button id="open-folder">Open folder</button>
+        <button id="delete" class="danger">Delete</button>
+      </div>
+      <dl>
+        <div><dt>Price</dt><dd id="p-price"></dd></div>
+        <div><dt>Beds</dt><dd id="p-beds"></dd></div>
+        <div><dt>Baths</dt><dd id="p-baths"></dd></div>
+        <div><dt>Sq ft</dt><dd id="p-sqft"></dd></div>
+      </dl>
+      <p id="p-description"></p>
+      <div class="gallery-bar">
+        <span id="p-count" class="dim"></span>
+        <label class="dim">Photo size <input id="zoom" type="range" min="100" max="800" step="50" value="300"></label>
+      </div>
+      <div id="gallery"></div>
+    </div>
+  </section>
+
+  <section id="browse-view" hidden>
+    <form id="address-bar">
+      <button type="button" id="back" aria-label="Back" title="Back" disabled>←</button>
+      <button type="button" id="forward" aria-label="Forward" title="Forward" disabled>→</button>
+      <button type="button" id="reload" aria-label="Reload" title="Reload">↻</button>
+      <input id="address" type="text" aria-label="Web address" placeholder="Web address" spellcheck="false" autocomplete="off">
+      <button type="button" data-site="https://www.redfin.com/">Redfin</button>
+      <button type="button" data-site="https://www.zillow.com/">Zillow</button>
+      <button type="button" class="primary" id="download-current" disabled title="Open a home's page first">Download these photos</button>
+    </form>
+    <div id="browser-slot">
+      <div class="empty">
+        <h2>Where do you want to look?</h2>
+        <p class="dim">Open a home's page, then press Download these photos.</p>
+        <div class="row center">
+          <button class="primary" data-site="https://www.redfin.com/">Open Redfin</button>
+          <button class="primary" data-site="https://www.zillow.com/">Open Zillow</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span id="root" class="dim"></span>
+    <button class="link" id="change-library">Change folder</button>
+  </footer>
+</main>
+
+<dialog id="viewer" aria-label="Photo viewer">
+  <div class="viewer-bar">
+    <span id="v-count"></span>
+    <span class="dim">Use the ← → keys, Esc to close</span>
+    <button id="v-prev">Previous</button>
+    <button id="v-next">Next</button>
+    <button id="v-close">Close</button>
+  </div>
+  <img id="v-img" alt="">
+</dialog>
+
+<dialog id="confirm">
+  <h2 id="c-title"></h2>
+  <p id="c-text"></p>
+  <div class="row end"><button id="c-no">Cancel</button><button id="c-yes"></button></div>
+</dialog>
+
+<dialog id="converter">
+  <h2>Convert photos</h2>
+  <p class="dim">Turns every WEBP photo in your library into a format that opens anywhere.</p>
+  <p class="row"><label><input type="radio" name="format" value="jpg" checked> JPG (smaller)</label>
+  <label><input type="radio" name="format" value="png"> PNG (larger, no quality loss)</label></p>
+  <p><label><input type="checkbox" id="delete-originals" checked> Permanently delete each WEBP after it converts</label></p>
+  <div class="row end"><button id="k-no">Cancel</button><button class="primary" id="k-yes">Convert photos</button></div>
+</dialog>
+
+<div id="toasts" role="alert"></div>
+<script src="app.js"></script>
+</body>
+</html>

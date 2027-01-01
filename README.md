@@ -1,50 +1,40 @@
 # Tonys Redfin Zillow Image Downloader
 
-A high-performance tool designed to capture high-res photos from Redfin and Zillow listings instantly. Featuring a sleek dark theme, multi-threaded downloading, and automatic property metadata extraction.
+An app for Windows and Mac that saves the full-size photos from Redfin and Zillow listings. Both sites open right inside the app, and there is nothing else to install.
 
-![App Preview](assets/dashboard_v1_9_3.png)
+**Version 3.0 is completely rebuilt from scratch.** The old Python version is gone. It's now a real Windows and Mac app with its own built-in browser and a new design.
+
+![The app showing a downloaded property](assets/windows-app.png)
+
+### Download:
+Get the latest version from the [Releases page](https://github.com/BigTonyTones/Tonys-Redfin-Zillow-Image-Downloader/releases/latest).
+
+- **Windows**: Download the `.exe` file and double-click it. If Windows says it protected your PC, click **More info**, then **Run anyway**.
+- **Mac**: Download the Mac `.zip` file, double-click it to unpack the app, then open the app. The first time, macOS will say it can't check the app. Click **Done**, go to **System Settings > Privacy & Security**, and click **Open Anyway**.
 
 ### Key Features:
-- **Lightning Fast**: Multi-threaded engine downloads up to 10 images simultaneously.
-- **Smart Metadata**: Automatically scrapes Price, Beds, Baths, Sq Ft, and Descriptions.
-- **Auto-Updates**: One-click updates and restarts directly from GitHub releases.
-- **Built-in Gallery**: Browse your downloads and manage property folders within the app.
-- **Dynamic View**: Adjustable thumbnail sizes and high-DPI support for crisp viewing.
+- **Built-in browser**: Look through Redfin and Zillow in the app and download a home's photos with one click.
+- **Fast**: Downloads up to 10 photos at a time.
+- **Listing details**: Saves the price, beds, baths, square feet and description with the photos.
+- **Library**: Search, filter and sort your properties, and flip through the photos full screen.
+- **Export and convert**: Export your list for Excel, or convert all WEBP photos to JPG or PNG.
 
 ### How to use it:
+1.  **Open** `Tonys Image Downloader 3.0.exe` on Windows, or `Tonys Image Downloader.app` on a Mac.
+2.  **Paste** a Redfin or Zillow link and press **Download photos**. Or click **Browse listings**, open a home and press **Download these photos**.
+3.  **Browse** your properties on the left. Photos are kept in a `House_Images` folder, next to the exe on Windows and in Pictures on a Mac; **Change folder** moves to a different one.
 
-**Windows:**
-1.  **Clone the repo**: 
-    ```bash
-    git clone https://github.com/BigTonyTones/Tonys-Redfin-Zillow-Image-Downloader.git
-    cd Tonys-Redfin-Zillow-Image-Downloader
-    ```
-2.  **Run**: Double-click `Start.bat`
-3.  **Paste**: Put a Redfin or Zillow link in the box and hit Download.
-4.  **Browse**: Click a property in your library on the left to see the photos.
+If a site asks you to confirm you're human, do that in the built-in browser and the download carries on.
 
-**macOS (Double-Click Launcher):**
-1.  **Clone or Download the repo**:
-    ```bash
-    git clone https://github.com/BigTonyTones/Tonys-Redfin-Zillow-Image-Downloader.git
-    cd Tonys-Redfin-Zillow-Image-Downloader
-    ```
-2.  **Run**: Double-click `Start_on_Mac.command` to launch the app!
-    *Note: If macOS displays a permission warning on double-click (which can happen if downloaded as a ZIP), just open Terminal once, type `chmod +x ` (with a space at the end), drag and drop the `Start_on_Mac.command` file onto the Terminal window, and press **Enter**. You only need to do this once!*
-    *🎨 **Custom Icon**: To set a custom icon for the script, open `assets/app_icon.png` in Preview and press **Cmd + C** (Copy). Right-click `Start_on_Mac.command` in Finder, click **Get Info**, click the tiny file icon in the top-left corner of the window, and press **Cmd + V** (Paste).*
-3.  **Setup & Launch**: The launcher will verify Python 3 and Tkinter are installed, and automatically guide you through getting them if needed.
+### Building it yourself:
+**Windows**: Install the [.NET 10 SDK](https://dotnet.microsoft.com/download), then run `windows-app\Build-Exe.bat`. The exe lands in this folder.
 
-**Linux:**
-1.  **Clone the repo**:
-    ```bash
-    git clone https://github.com/BigTonyTones/Tonys-Redfin-Zillow-Image-Downloader.git
-    cd Tonys-Redfin-Zillow-Image-Downloader
-    ```
-2.  **Make executable**: `chmod +x startup.sh`
-3.  **Run**: `./startup.sh`
+**Mac**: Install Xcode, then run `mac-app/build-app.sh` in Terminal. The app lands in this folder.
 
 ### Requirements:
-Requires Python 3. The app will help you install the other stuff (`requests`, `beautifulsoup4`, `Pillow`) if you don't have them yet.
+**Windows**: 64-bit Windows 10 or 11. The app uses Microsoft's WebView2, which Windows 11 already has; if it's missing, the app links you to it.
+
+**Mac**: macOS 13 or later, on Apple silicon or Intel.
 
 ---
 *Created by Tony*

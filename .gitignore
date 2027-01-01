@@ -15,3 +15,10 @@ env/
 # IDE files
 .vscode/
 .idea/
+
+# Built Windows app (see windows-app/Build-Exe.bat)
+/Tonys Image Downloader*.exe
+
+# Built Mac app (see mac-app/build-app.sh)
+/Tonys Image Downloader.app/
+.DS_Store
